@@ -25,6 +25,7 @@ SOFTWARE.
 */
 
 #include <pico/multicore.h>
+#include <hardware/vreg.h>
 #include <hardware/adc.h>
 #include <hardware/clocks.h>
 #include <hardware/flash.h>
@@ -126,7 +127,9 @@ static int radio_step(void) {
 }
 
 void a2pico_init(void (*core1handler)(void)) {
-    set_sys_clock_khz(200000, false);
+    vreg_set_voltage(VREG_VOLTAGE_1_15);        // up from 1.10 V: a margin for 225 MHz
+    busy_wait_us(1000);                         // let it settle
+    set_sys_clock_khz(225000, true);
     adc_init();
 
     a2_lite = sysinfo_hw->package_sel & 0b1;  // QFN-60

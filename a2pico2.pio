@@ -131,6 +131,7 @@ static inline void addr_program_set_config(pio_sm_config *c) {
 
     wait 1 irq IRQ_WRITE [31]   // wait for 'write' IRQ to be set and clear it
     nop [31]                    // [31+32 cycles to allow 6502 to set up D0-D7]
+    nop [7]                     // 8 more: 72 cycles at 225 MHz = 320 ns
 
     in pins, SIZE_DATA          // shift D0-D7 into ISR
 

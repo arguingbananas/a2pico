@@ -20,6 +20,7 @@ function(a2pico_init)
                 hardware_adc
                 hardware_flash
                 hardware_pio
+                hardware_vreg
                 pico_multicore
                 pico_stdlib
                 )
